@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>GridForge</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header id="header">
+  <div id="logo">▦ GridForge</div>
+  <div id="host-badge">—</div>
+</header>
+
+<section class="row">
+  <select id="preset" title="Generación rápida de rejillas">
+    <option value="">— Presets rápidos —</option>
+    <option value="editorial12">Editorial · 12 columnas</option>
+    <option value="web12">Web · 12 col / 20px medianil</option>
+    <option value="print-base12">Imprenta · línea base 12pt</option>
+    <option value="mod3x3">Modular 3×3</option>
+    <option value="tercios">Regla de los tercios</option>
+    <option value="aurea">Proporción áurea</option>
+    <option value="diag">Diagonales barrocas</option>
+  </select>
+</section>
+
+<nav id="tabs">
+  <button class="tab active" data-tab="columns">Columnas</button>
+  <button class="tab" data-tab="modular">Modular</button>
+  <button class="tab" data-tab="baseline">Base</button>
+  <button class="tab" data-tab="composition">Composición</button>
+</nav>
+
+<!-- COLUMNAS -->
+<section class="panel active" data-panel="columns">
+  <label class="num"><span>Columnas</span><input type="number" id="columns" min="1" max="48" value="12"></label>
+  <label class="num"><span>Medianil</span><input type="number" id="gutter" min="0" value="16"></label>
+  <fieldset class="margins">
+    <legend>Márgenes</legend>
+    <label><span>Sup.</span><input type="number" id="mt" min="0" value="40"></label>
+    <label><span>Der.</span><input type="number" id="mr" min="0" value="40"></label>
+    <label><span>Inf.</span><input type="number" id="mb" min="0" value="40"></label>
+    <label><span>Izq.</span><input type="number" id="ml" min="0" value="40"></label>
+  </fieldset>
+</section>
+
+<!-- MODULAR -->
+<section class="panel" data-panel="modular">
+  <label class="num"><span>Columnas</span><input type="number" id="m-columns" min="1" max="48" value="6"></label>
+  <label class="num"><span>Medianil</span><input type="number" id="m-gutter" min="0" value="16"></label>
+  <label class="num"><span>Filas</span><input type="number" id="m-rows" min="1" max="48" value="4"></label>
+  <label class="num"><span>Espacio filas</span><input type="number" id="m-rowgutter" min="0" value="16"></label>
+  <fieldset class="margins">
+    <legend>Márgenes</legend>
+    <label><span>Sup.</span><input type="number" id="m-mt" min="0" value="40"></label>
+    <label><span>Der.</span><input type="number" id="m-mr" min="0" value="40"></label>
+    <label><span>Inf.</span><input type="number" id="m-mb" min="0" value="40"></label>
+    <label><span>Izq.</span><input type="number" id="m-ml" min="0" value="40"></label>
+  </fieldset>
+</section>
+
+<!-- LÍNEA BASE -->
+<section class="panel" data-panel="baseline">
+  <label class="num"><span>Incremento</span><input type="number" id="b-increment" min="1" value="12"></label>
+  <label class="num"><span>Desfase</span><input type="number" id="b-offset" min="0" value="0"></label>
+  <p class="hint">Líneas horizontales equidistantes para alinear la tipografía al flujo vertical.</p>
+</section>
+
+<!-- COMPOSICIÓN -->
+<section class="panel" data-panel="composition">
+  <label class="chk"><input type="checkbox" id="c-thirds" checked><span>Regla de los tercios</span></label>
+  <label class="chk"><input type="checkbox" id="c-golden" checked><span>Proporción áurea (φ)</span></label>
+  <label class="chk"><input type="checkbox" id="c-diagonals"><span>Diagonales barrocas</span></label>
+  <label class="chk"><input type="checkbox" id="c-triangles"><span>Triángulos áureos</span></label>
+  <label class="chk"><input type="checkbox" id="c-fifths"><span>Quintos</span></label>
+</section>
+
+<section class="row style-row">
+  <label class="color"><span>Color</span><input type="color" id="color" value="#FF3366"></label>
+  <label class="range"><span>Opacidad</span><input type="range" id="opacity" min="5" max="100" value="70"></label>
+  <label class="num sm"><span>Grosor</span><input type="number" id="thickness" min="0.1" step="0.1" value="1"></label>
+</section>
+
+<section class="row opts-row">
+  <label class="chk"><input type="checkbox" id="replace" checked><span>Reemplazar rejilla existente</span></label>
+  <label class="chk" id="target-row"><input type="checkbox" id="targetActive"><span>Solo mesa activa</span></label>
+</section>
+
+<section id="lock-section">
+  <div class="lock-head">
+    <span>Bloqueo por mesa de trabajo</span>
+    <button id="refresh-targets" title="Actualizar lista">⟳</button>
+  </div>
+  <div id="targets"></div>
+  <p class="hint">Las mesas bloqueadas conservan su rejilla y se omiten al aplicar.</p>
+</section>
+
+<div id="preview-wrap">
+  <svg id="preview" viewBox="0 0 320 200" preserveAspectRatio="none"></svg>
+  <span id="preview-label">Vista previa en vivo</span>
+</div>
+
+<section class="actions">
+  <button id="apply" class="primary">Aplicar rejilla</button>
+  <button id="clear">Limpiar</button>
+</section>
+
+<div id="status"></div>
+
+<script src="js/CSInterface.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
