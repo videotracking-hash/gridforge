@@ -58,8 +58,7 @@ GridForge/
 ├── js/CSInterface.js     # Puente CEP (subconjunto)
 ├── js/main.js            # Lógica del panel, presets, bloqueos, preview SVG
 └── jsx/
-    ├── host.jsx          # Orquestador por aplicación (PS / AI / AE)
-    └── compute.jsx       # Cálculo compartido de líneas de rejilla
+    └── host.jsx          # Orquestador por aplicación (PS / AI / AE), autocontenido (incluye el cálculo de líneas)
 ```
 
 ## Notas de compatibilidad
